@@ -591,6 +591,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const SUPABASE_URL ='https://mkybxdtivzxpuresdoic.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_nEp_CLd1KBYAhZD7MJW6tA_oqRY_y6v';
   const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  async function guardarPedido(cliente, productos, total) {
+  const { data, error } = await supabase
+    .from('pedidos') // el nombre exacto de tu tabla
+    .insert([
+      { cliente: cliente, productos: productos, total: total }
+    ]);
+
+  if (error) {
+    console.error('Error al guardar:', error);
+  } else {
+    console.log('¡Pedido guardado en Supabase!', data);
+  }
+}
 </script>
 </body> 
 </html>
