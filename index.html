@@ -583,6 +583,14 @@ document.addEventListener("DOMContentLoaded", () => {
   renderProducts("todos");
   updateCartUI();
 });
+</script><!-- 1. Librería de Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- 2. Tu conexión con tu clave -->
+<script>
+  const SUPABASE_URL ='https://mkybxdtivzxpuresdoic.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_nEp_CLd1KBYAhZD7MJW6tA_oqRY_y6v';
+  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 </script>
-</body>
+</body> 
 </html>
